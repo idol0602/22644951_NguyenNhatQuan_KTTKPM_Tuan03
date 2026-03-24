@@ -1,0 +1,22 @@
+@startuml
+interface Node {
+  +display(indent: String)
+  +getName(): String
+}
+
+class FileNode {
+  -name: String
+  -data: String
+}
+
+class Folder {
+  -name: String
+  -children: List<Node>
+  +add(node: Node)
+  +remove(node: Node)
+}
+
+Node <|.. FileNode
+Node <|.. Folder
+Folder *-- Node
+@enduml

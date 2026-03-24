@@ -1,0 +1,35 @@
+@startuml
+title Task / TeamMember Observer
+
+package "Observer Interfaces" {
+  interface Subject<T>
+  interface Observer<T>
+}
+
+package TaskModule {
+  class Task {
+    - id: String
+    - description: String
+    - status: Status
+    - observers: List<Observer<Status>>
+    + setStatus(newStatus: Status)
+    + registerObserver(o: Observer<Status>)
+    + removeObserver(o: Observer<Status>)
+    + notifyObservers(event: Status)
+  }
+
+  class TeamMember {
+    - name: String
+    + update(newStatus: Status)
+  }
+
+  enum Status
+}
+
+Subject <|.. Task
+Observer <|.. TeamMember
+Task "1" o-- "*" Observer : observers
+Task --> TeamMember : notifies
+
+@enduml
+

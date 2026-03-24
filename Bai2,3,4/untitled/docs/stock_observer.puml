@@ -1,0 +1,32 @@
+@startuml
+title Stock / Investor Observer
+
+package "Observer Interfaces" {
+  interface Subject<T>
+  interface Observer<T>
+}
+
+package StockModule {
+  class Stock {
+    - symbol: String
+    - price: double
+    - observers: List<Observer<Double>>
+    + setPrice(newPrice: double)
+    + registerObserver(o: Observer<Double>)
+    + removeObserver(o: Observer<Double>)
+    + notifyObservers(event: Double)
+  }
+
+  class Investor {
+    - name: String
+    + update(newPrice: Double)
+  }
+}
+
+Subject <|.. Stock
+Observer <|.. Investor
+Stock "1" o-- "*" Observer : observers
+Stock --> Investor : notifies
+
+@enduml
+

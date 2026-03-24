@@ -1,0 +1,26 @@
+@startuml
+title Adapter Pattern - JSON <-> XML
+
+interface JsonService
+interface XmlService
+
+package AdapterImpl {
+  class JsonServiceImpl
+  class XmlServiceImpl
+  class XmlToJsonAdapter
+  class JsonToXmlAdapter
+}
+
+JsonService <|.. JsonServiceImpl
+XmlService <|.. XmlServiceImpl
+JsonService <|.. XmlToJsonAdapter
+XmlService <|.. JsonToXmlAdapter
+
+XmlServiceImpl --> XmlToJsonAdapter : adapts
+JsonServiceImpl --> JsonToXmlAdapter : adapts
+
+XmlToJsonAdapter --> XmlServiceImpl : delegates
+JsonToXmlAdapter --> JsonServiceImpl : delegates
+
+@enduml
+

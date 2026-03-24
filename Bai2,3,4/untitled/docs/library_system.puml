@@ -1,0 +1,47 @@
+@startuml
+title Library System - Design Patterns
+
+package "Factory" {
+  class BookFactory
+}
+
+package "Singleton" {
+  class Library
+}
+
+package "Strategy" {
+  interface SearchStrategy
+  class SearchByTitle
+  class SearchByAuthor
+  class SearchByGenre
+}
+
+package "Observer" {
+  interface Subject<T>
+  interface Observer<T>
+  class LibraryUser
+}
+
+package "Decorator" {
+  interface Borrow
+  class BasicBorrow
+  class BorrowDecorator
+  class ExtendDueDateDecorator
+  class SpecialEditionRequestDecorator
+}
+
+BookFactory --> Book
+Library *-- Book
+Library ..> SearchStrategy
+SearchByTitle ..|> SearchStrategy
+SearchByAuthor ..|> SearchStrategy
+SearchByGenre ..|> SearchStrategy
+Library ..|> Subject
+LibraryUser ..|> Observer
+Library --> LibraryUser : notifies
+BorrowDecorator <|-- ExtendDueDateDecorator
+BorrowDecorator <|-- SpecialEditionRequestDecorator
+BasicBorrow ..|> Borrow
+
+@enduml
+
